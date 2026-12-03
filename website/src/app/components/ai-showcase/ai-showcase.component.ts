@@ -76,7 +76,7 @@ const AI_EXAMPLES: AiPromptExample[] = [
               </span>
               <h2>Intelligence that understands education.</h2>
             </div>
-            <img src="/assets/gifs/ai-spark.gif" alt="Animated Mindgeek AI lightbulb" width="96" height="96" class="ai-gif" loading="lazy" />
+            <img src="/assets/gifs/ai-spark.gif" alt="Animated Mindgeek AI lightbulb" width="96" height="96" class="ai-gif" loading="eager" />
           </div>
           <p class="ai-lead">
             Built directly into school workflows—never a disconnected chatbot. Mindgeek AI respects tenant and role permissions and requires human review before any consequential action.

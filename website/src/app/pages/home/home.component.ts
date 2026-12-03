@@ -42,10 +42,13 @@ import { SeoService } from '../../services/seo.service';
     <section class="hero-section">
       <div class="mg-container hero-grid">
         <div class="hero-copy">
-          <span class="mg-eyebrow">
-            <span class="pink-dot mg-pulse-dot" aria-hidden="true"></span>
-            The intelligent operating system for modern schools
-          </span>
+          <div class="hero-brand-row">
+            <img src="/assets/gifs/brainy-welcome.gif" alt="Mindgeek mascot waving" class="cartoon-gif hero-mascot" width="72" height="72" />
+            <span class="mg-eyebrow">
+              <span class="pink-dot mg-pulse-dot" aria-hidden="true"></span>
+              The intelligent operating system for modern schools
+            </span>
+          </div>
           <h1>Great schools deserve smarter software.</h1>
           <p class="hero-lead">
             From admissions and academics to finance, communication and AI-powered insights, Mindgeek brings your entire school together in one intelligent, beautifully designed platform. Spend less time managing systems and more time shaping futures.
@@ -120,7 +123,7 @@ import { SeoService } from '../../services/seo.service';
       <div class="mg-container">
         <div class="section-head-split">
           <div class="split-with-gif">
-            <img src="/assets/gifs/books-learn.gif" alt="Animated stack of books and graduation cap" class="cartoon-gif" width="96" height="96" loading="lazy" />
+            <img src="/assets/gifs/books-learn.gif" alt="Animated stack of books and graduation cap" class="cartoon-gif" width="96" height="96" loading="eager" />
             <div>
               <span class="mg-eyebrow">Feature Ecosystem</span>
               <h2>Built to replace a dozen disconnected tools.</h2>
@@ -175,7 +178,7 @@ import { SeoService } from '../../services/seo.service';
               <p>Room occupancy, gate passes, authorized pickup codes, allergy-linked cafeteria menus, and strictly isolated medical &amp; safeguarding records.</p>
               <span class="tile-link">Explore Campus Operations →</span>
             </div>
-            <img src="/assets/gifs/school-bus.gif" alt="Animated school bus" class="cartoon-gif bus-gif" width="140" height="105" loading="lazy" />
+            <img src="/assets/gifs/school-bus.gif" alt="Animated school bus" class="cartoon-gif bus-gif" width="140" height="105" loading="eager" />
           </a>
         </div>
       </div>
@@ -355,7 +358,7 @@ import { SeoService } from '../../services/seo.service';
     <!-- 12. Final CTA -->
     <section class="mg-section final-cta" mgReveal>
       <div class="mg-container final-cta-inner">
-        <img src="/assets/gifs/rocket-launch.gif" alt="Animated Mindgeek launch rocket" class="cartoon-gif cta-gif" width="112" height="112" loading="lazy" />
+        <img src="/assets/gifs/rocket-launch.gif" alt="Animated Mindgeek launch rocket" class="cartoon-gif cta-gif" width="112" height="112" loading="eager" />
         <span class="mg-eyebrow">Smarter schools. Brighter minds.</span>
         <h2>The future of school management starts here.</h2>
         <p>Schedule a tailored walkthrough of Mindgeek for your school or multi-campus group.</p>
@@ -377,6 +380,14 @@ import { SeoService } from '../../services/seo.service';
       display: grid;
       gap: 2.5rem;
       align-items: center;
+    }
+    .hero-brand-row {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+    .hero-mascot {
+      border-radius: 14px;
     }
     .pink-dot {
       width: 8px;

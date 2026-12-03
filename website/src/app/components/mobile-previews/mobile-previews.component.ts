@@ -85,7 +85,7 @@ const MOBILE_VIEWS: MobileRoleView[] = [
           Mobile-first web &amp; PWA architecture. Native app store links will be published only after official store releases.
         </p>
         <div class="owl-row">
-          <img src="/assets/gifs/owl-scholar.gif" alt="Animated owl scholar" width="88" height="88" loading="lazy" />
+          <img src="/assets/gifs/owl-scholar.gif" alt="Animated owl scholar" width="88" height="88" loading="eager" />
           <span>Built for calm, everyday use by parents, teachers, and students.</span>
         </div>
       </div>
