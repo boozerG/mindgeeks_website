@@ -224,7 +224,7 @@ type MenuKey = 'product' | 'solutions' | 'resources' | null;
       object-fit: contain;
       border-radius: 8px;
       background: #FFFDF8;
-      padding: 2px;
+      // padding: 2px;
       transition: transform 220ms var(--ease-out);
     }
     .brand-name {
