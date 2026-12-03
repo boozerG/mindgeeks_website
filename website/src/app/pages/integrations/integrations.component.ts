@@ -9,8 +9,13 @@ import { SeoService } from '../../services/seo.service';
   template: `
     <section class="mg-section">
       <div class="mg-container">
-        <span class="mg-eyebrow">Integrations Directory</span>
-        <h1 class="page-h1">Extensible adapters for your school ecosystem.</h1>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+          <div>
+            <span class="mg-eyebrow">Integrations Directory</span>
+            <h1 class="page-h1">Extensible adapters for your school ecosystem.</h1>
+          </div>
+          <img src="/assets/gifs/ai-spark.gif" alt="Animated Mindgeek spark" width="92" height="92" style="object-fit: contain; flex-shrink: 0;" />
+        </div>
         <p class="page-lead">
           Each connector shows its current status (Available, Beta, Planned, or Custom) without implying unverified partnerships.
         </p>

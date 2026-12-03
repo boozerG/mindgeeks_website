@@ -17,18 +17,21 @@ import { SeoService } from '../../services/seo.service';
         <a routerLink="/features" class="back-link">← All modules</a>
 
         @if (mod(); as m) {
-          <div class="detail-header">
-            <div class="badges">
-              <span class="mg-badge">{{ m.suite }} Suite</span>
-              <span class="mg-badge">{{ m.category }}</span>
-              <span class="mg-badge mg-badge-warning">Status: {{ biz.availabilityFor(m.slug) }}</span>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1.5rem;">
+            <div class="detail-header">
+              <div class="badges">
+                <span class="mg-badge">{{ m.suite }} Suite</span>
+                <span class="mg-badge">{{ m.category }}</span>
+                <span class="mg-badge mg-badge-warning">Status: {{ biz.availabilityFor(m.slug) }}</span>
+              </div>
+              <h1>{{ m.name }}</h1>
+              <p class="lead">{{ m.summary }}</p>
+              <div class="cta-row">
+                <a routerLink="/demo" class="mg-btn mg-btn-primary">{{ biz.demoCtaLabel() }}</a>
+                <a routerLink="/tour" class="mg-btn mg-btn-secondary">Try interactive tour</a>
+              </div>
             </div>
-            <h1>{{ m.name }}</h1>
-            <p class="lead">{{ m.summary }}</p>
-            <div class="cta-row">
-              <a routerLink="/demo" class="mg-btn mg-btn-primary">{{ biz.demoCtaLabel() }}</a>
-              <a routerLink="/tour" class="mg-btn mg-btn-secondary">Try interactive tour</a>
-            </div>
+            <img [src]="gifForModule(m.slug)" alt="Animated module illustration" width="112" height="112" style="object-fit: contain; flex-shrink: 0;" />
           </div>
 
           <div class="detail-grid">
@@ -255,5 +258,12 @@ export class FeatureDetailComponent implements OnInit {
   ngOnInit(): void {
     const m = this.mod();
     this.seo.setPage(m ? m.name : 'Module', m ? m.summary : 'Mindgeek module details', `/features/${this.slug()}`);
+  }
+
+  gifForModule(slug: string): string {
+    if (slug.includes('ai')) return '/assets/gifs/ai-spark.gif';
+    if (slug.includes('transport') || slug.includes('hostel') || slug.includes('front-office')) return '/assets/gifs/school-bus.gif';
+    if (slug.includes('governance') || slug.includes('health')) return '/assets/gifs/security-shield.gif';
+    return '/assets/gifs/books-learn.gif';
   }
 }

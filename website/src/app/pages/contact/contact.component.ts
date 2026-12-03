@@ -10,8 +10,13 @@ import { SeoService } from '../../services/seo.service';
   template: `
     <section class="mg-section">
       <div class="mg-container">
-        <span class="mg-eyebrow">Contact</span>
-        <h1 class="page-h1">Connect with the Mindgeek team.</h1>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+          <div>
+            <span class="mg-eyebrow">Contact</span>
+            <h1 class="page-h1">Connect with the Mindgeek team.</h1>
+          </div>
+          <img src="/assets/gifs/brainy-welcome.gif" alt="Mindgeek mascot waving" width="92" height="92" style="object-fit: contain; flex-shrink: 0;" />
+        </div>
         <p class="page-lead">Choose the right channel for sales, product demos, support, partnerships, or integrations.</p>
 
         <div class="contact-grid">

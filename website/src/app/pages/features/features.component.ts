@@ -20,8 +20,13 @@ const CATEGORIES: Array<'All' | ModuleCategory> = [
   template: `
     <section class="mg-section">
       <div class="mg-container">
-        <span class="mg-eyebrow">Product Catalog</span>
-        <h1 class="page-h1">Every module your institution needs—organized cleanly.</h1>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+          <div>
+            <span class="mg-eyebrow">Product Catalog</span>
+            <h1 class="page-h1">Every module your institution needs—organized cleanly.</h1>
+          </div>
+          <img src="/assets/gifs/books-learn.gif" alt="Animated books and graduation cap" width="96" height="96" style="object-fit: contain; flex-shrink: 0;" />
+        </div>
         <p class="page-lead">
           Each module shares one student and staff record. Availability badges reflect verified configuration status; unverified modules are labeled as planned/preview.
         </p>

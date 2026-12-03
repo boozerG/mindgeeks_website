@@ -17,8 +17,13 @@ import { SeoService } from '../../services/seo.service';
       <div class="mg-container">
         <a routerLink="/solutions" class="back-link">← All solutions</a>
         @if (sol(); as s) {
-          <span class="mg-eyebrow">{{ s.kind === 'role' ? 'Role Solution' : 'Institution Solution' }}</span>
-          <h1 class="page-h1">{{ s.title }}</h1>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+            <div>
+              <span class="mg-eyebrow">{{ s.kind === 'role' ? 'Role Solution' : 'Institution Solution' }}</span>
+              <h1 class="page-h1">{{ s.title }}</h1>
+            </div>
+            <img src="/assets/gifs/owl-scholar.gif" alt="Animated owl scholar" width="92" height="92" style="object-fit: contain; flex-shrink: 0;" />
+          </div>
           <p class="page-lead">{{ s.summary }}</p>
 
           <div class="detail-grid">

@@ -19,10 +19,15 @@ const TITLES: Record<string, string> = {
   template: `
     <section class="mg-section">
       <div class="mg-container legal-wrap">
-        <span class="mg-badge mg-badge-warning">
-          {{ biz.config().legalContentApproved ? 'Approved Policy' : 'Draft — Pending Legal Review' }}
-        </span>
-        <h1>{{ heading() }}</h1>
+        <div style="display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+          <div>
+            <span class="mg-badge mg-badge-warning">
+              {{ biz.config().legalContentApproved ? 'Approved Policy' : 'Draft — Pending Legal Review' }}
+            </span>
+            <h1>{{ heading() }}</h1>
+          </div>
+          <img src="/assets/gifs/security-shield.gif" alt="Animated policy shield" width="80" height="80" style="object-fit: contain; flex-shrink: 0;" />
+        </div>
         <div class="mg-card legal-box">
           <p>
             This page is a structured placeholder for <strong>{{ heading() }}</strong>. Final legal text will be published once <code>legalContentApproved</code> and <code>legalEntity</code> are confirmed in <code>business-config.json</code>.

@@ -7,8 +7,13 @@ import { SeoService } from '../../services/seo.service';
   template: `
     <section class="mg-section">
       <div class="mg-container">
-        <span class="mg-eyebrow">Security &amp; Privacy Architecture</span>
-        <h1 class="page-h1">Built for school data stewardship.</h1>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+          <div>
+            <span class="mg-eyebrow">Security &amp; Privacy Architecture</span>
+            <h1 class="page-h1">Built for school data stewardship.</h1>
+          </div>
+          <img src="/assets/gifs/security-shield.gif" alt="Animated security shield" width="96" height="96" style="object-fit: contain; flex-shrink: 0;" />
+        </div>
         <p class="page-lead">
           We describe our architectural security design transparently and do not claim third-party certifications until formally audited and verified.
         </p>

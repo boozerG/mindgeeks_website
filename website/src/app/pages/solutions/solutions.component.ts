@@ -10,8 +10,13 @@ import { SeoService } from '../../services/seo.service';
   template: `
     <section class="mg-section">
       <div class="mg-container">
-        <span class="mg-eyebrow">Solutions</span>
-        <h1 class="page-h1">Tailored to every role and every type of school.</h1>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+          <div>
+            <span class="mg-eyebrow">Solutions</span>
+            <h1 class="page-h1">Tailored to every role and every type of school.</h1>
+          </div>
+          <img src="/assets/gifs/owl-scholar.gif" alt="Animated owl scholar" width="96" height="96" style="object-fit: contain; flex-shrink: 0;" />
+        </div>
         <p class="page-lead">Explore how Mindgeek adapts workflows for leadership, educators, families, and diverse campus models.</p>
 
         <h2 class="group-h2">By Role</h2>

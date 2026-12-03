@@ -9,8 +9,13 @@ import { SeoService } from '../../services/seo.service';
   template: `
     <section class="mg-section">
       <div class="mg-container">
-        <span class="mg-eyebrow">About Mindgeek</span>
-        <h1 class="page-h1">Thoughtful technology for institutions shaping the future.</h1>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+          <div>
+            <span class="mg-eyebrow">About Mindgeek</span>
+            <h1 class="page-h1">Thoughtful technology for institutions shaping the future.</h1>
+          </div>
+          <img src="/assets/gifs/owl-scholar.gif" alt="Animated owl scholar" width="96" height="96" style="object-fit: contain; flex-shrink: 0;" />
+        </div>
         <p class="page-lead">
           Our mission is to simplify school management through calm, reliable software—giving educators and school leaders more time for students.
         </p>

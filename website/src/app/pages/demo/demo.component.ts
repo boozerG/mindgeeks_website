@@ -11,6 +11,7 @@ import { SeoService } from '../../services/seo.service';
     <section class="mg-section">
       <div class="mg-container demo-grid">
         <div>
+          <img src="/assets/gifs/calendar-demo.gif" alt="Animated demo calendar" width="96" height="96" style="object-fit: contain; margin-bottom: 0.75rem;" />
           <span class="mg-eyebrow">Schedule a Walkthrough</span>
           <h1 class="page-h1">{{ biz.demoCtaLabel() }}</h1>
           <p class="page-lead">

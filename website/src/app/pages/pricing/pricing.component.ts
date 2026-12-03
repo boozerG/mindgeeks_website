@@ -11,8 +11,13 @@ import { SeoService } from '../../services/seo.service';
   template: `
     <section class="mg-section">
       <div class="mg-container">
-        <span class="mg-eyebrow">Pricing &amp; Plans</span>
-        <h1 class="page-h1">Structured for single schools and growing networks.</h1>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+          <div>
+            <span class="mg-eyebrow">Pricing &amp; Plans</span>
+            <h1 class="page-h1">Structured for single schools and growing networks.</h1>
+          </div>
+          <img src="/assets/gifs/calendar-demo.gif" alt="Animated calendar" width="92" height="92" style="object-fit: contain; flex-shrink: 0;" />
+        </div>
         <p class="page-lead">
           @if (biz.hasPricing()) {
             Transparent per-campus plans with optional add-on modules.

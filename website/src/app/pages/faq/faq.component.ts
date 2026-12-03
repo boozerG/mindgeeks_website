@@ -10,8 +10,13 @@ import { SeoService } from '../../services/seo.service';
   template: `
     <section class="mg-section">
       <div class="mg-container faq-wrap">
-        <span class="mg-eyebrow">Frequently Asked Questions</span>
-        <h1 class="page-h1">Answers for school leaders and IT teams.</h1>
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem;">
+          <div>
+            <span class="mg-eyebrow">Frequently Asked Questions</span>
+            <h1 class="page-h1">Answers for school leaders and IT teams.</h1>
+          </div>
+          <img src="/assets/gifs/brainy-welcome.gif" alt="Mindgeek mascot" width="88" height="88" style="object-fit: contain; flex-shrink: 0;" />
+        </div>
 
         <div class="faq-list">
           @for (item of faqs; track item.question; let i = $index) {

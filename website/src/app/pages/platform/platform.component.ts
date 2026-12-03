@@ -13,8 +13,13 @@ import { SeoService } from '../../services/seo.service';
   template: `
     <section class="mg-section">
       <div class="mg-container">
-        <span class="mg-eyebrow">Platform Overview</span>
-        <h1 class="page-h1">The intelligent operating system for modern schools.</h1>
+        <div class="page-head-gif">
+          <div>
+            <span class="mg-eyebrow">Platform Overview</span>
+            <h1 class="page-h1">The intelligent operating system for modern schools.</h1>
+          </div>
+          <img src="/assets/gifs/brainy-welcome.gif" alt="Mindgeek mascot" width="96" height="96" style="object-fit: contain; flex-shrink: 0;" />
+        </div>
         <p class="page-lead">
           Mindgeek unifies admissions, student information, academics, examinations, finance, HR, campus operations, parent communication, and human-reviewed AI on a single multi-tenant architecture.
         </p>
@@ -39,6 +44,7 @@ import { SeoService } from '../../services/seo.service';
     </section>
   `,
   styles: [`
+    .page-head-gif { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; }
     .page-h1 {
       font-size: clamp(2.1rem, 4.5vw, 3.2rem);
       margin-top: 0.6rem;

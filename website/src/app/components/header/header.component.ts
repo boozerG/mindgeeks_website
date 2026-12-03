@@ -19,7 +19,7 @@ type MenuKey = 'product' | 'solutions' | 'resources' | null;
         </a>
 
         <nav class="desktop-nav" aria-label="Primary navigation">
-          <div class="nav-item" (mouseenter)="openMenu.set('product')" (mouseleave)="openMenu.set(null)">
+          <div class="nav-item" (mouseenter)="enterMenu('product')" (mouseleave)="scheduleClose()">
             <button
               type="button"
               class="nav-trigger"
@@ -56,7 +56,7 @@ type MenuKey = 'product' | 'solutions' | 'resources' | null;
             }
           </div>
 
-          <div class="nav-item" (mouseenter)="openMenu.set('solutions')" (mouseleave)="openMenu.set(null)">
+          <div class="nav-item" (mouseenter)="enterMenu('solutions')" (mouseleave)="scheduleClose()">
             <button
               type="button"
               class="nav-trigger"
@@ -90,7 +90,7 @@ type MenuKey = 'product' | 'solutions' | 'resources' | null;
             }
           </div>
 
-          <div class="nav-item" (mouseenter)="openMenu.set('resources')" (mouseleave)="openMenu.set(null)">
+          <div class="nav-item" (mouseenter)="enterMenu('resources')" (mouseleave)="scheduleClose()">
             <button
               type="button"
               class="nav-trigger"
@@ -246,7 +246,8 @@ type MenuKey = 'product' | 'solutions' | 'resources' | null;
       transition: background-color 160ms var(--ease-out);
     }
     .nav-trigger:hover, .nav-link:hover, .nav-link.is-active { background: var(--bg-surface-alt); }
-    .mega-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 320px; padding: 0.75rem; box-shadow: var(--shadow-elevated); }
+    .mega-menu { position: absolute; top: calc(100% + 4px); left: 0; min-width: 320px; padding: 0.75rem; box-shadow: var(--shadow-elevated); }
+    .mega-menu::before { content: ''; position: absolute; left: 0; right: 0; top: -10px; height: 12px; }
     .mega-wide { min-width: 440px; padding: 1.1rem; }
     .mega-grid { display: grid; gap: 0.25rem; }
     .mega-link { display: flex; flex-direction: column; padding: 0.6rem 0.75rem; border-radius: var(--radius-sm); transition: background-color 150ms var(--ease-out); }
@@ -330,6 +331,23 @@ export class HeaderComponent {
 
   readonly openMenu = signal<MenuKey>(null);
   readonly mobileOpen = signal(false);
+  private closeTimer: ReturnType<typeof setTimeout> | null = null;
+
+  enterMenu(key: Exclude<MenuKey, null>): void {
+    if (this.closeTimer) {
+      clearTimeout(this.closeTimer);
+      this.closeTimer = null;
+    }
+    this.openMenu.set(key);
+  }
+
+  scheduleClose(): void {
+    if (this.closeTimer) clearTimeout(this.closeTimer);
+    this.closeTimer = setTimeout(() => {
+      this.openMenu.set(null);
+      this.closeTimer = null;
+    }, 150);
+  }
 
   toggleMenu(key: Exclude<MenuKey, null>): void {
     this.openMenu.update((curr) => (curr === key ? null : key));
