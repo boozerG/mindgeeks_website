@@ -12,21 +12,125 @@ const browserDistFolder = join(import.meta.dirname, '../browser');
 const app = express();
 const angularApp = new AngularNodeAppEngine();
 
-/**
- * Example Express Rest API endpoints can be defined here.
- * Uncomment and define endpoints as necessary.
- *
- * Example:
- * ```ts
- * app.get('/api/{*splat}', (req, res) => {
- *   // Handle API request
- * });
- * ```
- */
+app.use(express.json({ limit: '16kb' }));
 
-/**
- * Serve static files from /browser
- */
+// shortcut: in-memory rate-limit Map is per-process and unbounded; replace with Redis/LRU when scaling horizontally
+const rateBuckets = new Map<string, { count: number; resetAt: number }>();
+
+function isRateLimited(ip: string): boolean {
+  const now = Date.now();
+  const windowMs = 15 * 60 * 1000;
+  const entry = rateBuckets.get(ip);
+  if (!entry || now >= entry.resetAt) {
+    rateBuckets.set(ip, { count: 1, resetAt: now + windowMs });
+    return false;
+  }
+  if (entry.count >= 10) return true;
+  entry.count += 1;
+  return false;
+}
+
+function cleanStr(val: unknown, max = 200): string {
+  return typeof val === 'string' ? val.trim().slice(0, max) : '';
+}
+
+app.post('/api/demo', async (req, res) => {
+  const ip = req.ip || req.socket.remoteAddress || 'unknown';
+  if (isRateLimited(ip)) {
+    res.status(429).json({ ok: false, error: 'Too many requests. Please try again later.' });
+    return;
+  }
+
+  const body = (req.body || {}) as Record<string, unknown>;
+  if (cleanStr(body['websiteTrap'])) {
+    res.status(400).json({ ok: false, error: 'Invalid submission.' });
+    return;
+  }
+
+  const name = cleanStr(body['name'], 120);
+  const workEmail = cleanStr(body['workEmail'], 160);
+  const institution = cleanStr(body['institution'], 180);
+  const role = cleanStr(body['role'], 80);
+  const studentCount = cleanStr(body['studentCount'], 60);
+  const phone = cleanStr(body['phone'], 40);
+  const location = cleanStr(body['location'], 120);
+  const campusCount = cleanStr(body['campusCount'], 20);
+  const requirements = cleanStr(body['requirements'], 800);
+  const consent = body['consent'] === true;
+
+  if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(workEmail) || !institution || !role || !studentCount || !consent) {
+    res.status(400).json({ ok: false, error: 'Missing required demo fields or consent.' });
+    return;
+  }
+
+  const targetNumber = (process.env['WHATSAPP_TARGET'] || '919361015476').replace(/\D/g, '');
+  const messageText = [
+    '*New Mindgeek Demo Request*',
+    `Name: ${name}`,
+    `Email: ${workEmail}`,
+    `Institution: ${institution}`,
+    `Role: ${role}`,
+    `Students: ${studentCount}`,
+    phone ? `Phone: ${phone}` : '',
+    location ? `Location: ${location}` : '',
+    campusCount ? `Campuses: ${campusCount}` : '',
+    requirements ? `Notes: ${requirements}` : '',
+  ]
+    .filter(Boolean)
+    .join('\n');
+
+  const cloudToken = process.env['WHATSAPP_CLOUD_TOKEN'];
+  const phoneNumberId = process.env['WHATSAPP_PHONE_NUMBER_ID'];
+  const webhookUrl = process.env['WHATSAPP_WEBHOOK_URL'];
+
+  try {
+    if (cloudToken && phoneNumberId) {
+      const apiRes = await fetch(`https://graph.facebook.com/v21.0/${phoneNumberId}/messages`, {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${cloudToken}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          messaging_product: 'whatsapp',
+          to: targetNumber,
+          type: 'text',
+          text: { body: messageText },
+        }),
+      });
+      if (!apiRes.ok) {
+        res.status(502).json({ ok: false, error: 'WhatsApp API delivery failed.' });
+        return;
+      }
+      res.json({ ok: true, mode: 'sent', channel: 'whatsapp-cloud' });
+      return;
+    }
+
+    if (webhookUrl) {
+      const hookRes = await fetch(webhookUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          to: targetNumber,
+          message: messageText,
+          lead: { name, workEmail, institution, role, studentCount, phone, location, campusCount, requirements },
+        }),
+      });
+      if (!hookRes.ok) {
+        res.status(502).json({ ok: false, error: 'WhatsApp webhook delivery failed.' });
+        return;
+      }
+      res.json({ ok: true, mode: 'sent', channel: 'webhook' });
+      return;
+    }
+
+    const whatsappUrl = `https://wa.me/${targetNumber}?text=${encodeURIComponent(messageText)}`;
+    res.json({ ok: true, mode: 'wa-link', whatsappUrl });
+  } catch {
+    res.status(500).json({ ok: false, error: 'Failed to process demo notification.' });
+  }
+});
+
 app.use(
   express.static(browserDistFolder, {
     maxAge: '1y',
@@ -35,9 +139,6 @@ app.use(
   }),
 );
 
-/**
- * Handle all other requests by rendering the Angular application.
- */
 app.use((req, res, next) => {
   angularApp
     .handle(req)
@@ -47,10 +148,6 @@ app.use((req, res, next) => {
     .catch(next);
 });
 
-/**
- * Start the server if this module is the main entry point, or it is ran via PM2.
- * The server listens on the port defined by the `PORT` environment variable, or defaults to 4000.
- */
 if (isMainModule(import.meta.url) || process.env['pm_id']) {
   const port = process.env['PORT'] || 4000;
   app.listen(port, (error) => {
@@ -62,7 +159,4 @@ if (isMainModule(import.meta.url) || process.env['pm_id']) {
   });
 }
 
-/**
- * Request handler used by the Angular CLI (for dev-server and during build) or Firebase Cloud Functions.
- */
 export const reqHandler = createNodeRequestHandler(app);

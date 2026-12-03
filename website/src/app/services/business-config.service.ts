@@ -16,6 +16,7 @@ export interface BusinessConfig {
   businessHours: string | null;
   socialLinks: Record<string, string>;
   demoEndpoint: string | null;
+  whatsappNumber?: string | null;
   pricingApproved: boolean;
   freeDemoConfirmed: boolean;
   featureAvailability: Record<string, AvailabilityStatus>;

@@ -119,9 +119,17 @@ import { SeoService } from '../../services/seo.service';
               Unable to submit right now. Please try again or use a configured contact channel.
             </div>
           }
+          @if (status() === 'wa-link' && waUrl()) {
+            <div class="notice notice-ok" role="status">
+              <p><strong>Details validated!</strong> Click below to send your demo request directly to our WhatsApp (+91 9361015476):</p>
+              <a [href]="waUrl()" target="_blank" rel="noopener noreferrer" class="mg-btn mg-btn-primary" style="margin-top: 0.65rem;">
+                Send via WhatsApp (+91 9361015476)
+              </a>
+            </div>
+          }
           @if (status() === 'success') {
             <div class="notice notice-ok" role="status">
-              Thank you—your demo request has been received.
+              Thank you—your demo request has been sent to our team via WhatsApp.
             </div>
           }
         </form>
@@ -156,7 +164,8 @@ export class DemoComponent implements OnInit {
   private readonly seo = inject(SeoService);
   readonly biz = inject(BusinessConfigService);
 
-  readonly status = signal<'idle' | 'loading' | 'success' | 'error' | 'unconfigured'>('idle');
+  readonly status = signal<'idle' | 'loading' | 'success' | 'wa-link' | 'error' | 'unconfigured'>('idle');
+  readonly waUrl = signal<string | null>(null);
   readonly submitted = signal(false);
 
   readonly form = this.fb.nonNullable.group({
@@ -194,13 +203,24 @@ export class DemoComponent implements OnInit {
     }
 
     this.status.set('loading');
+    this.waUrl.set(null);
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(this.form.getRawValue()),
       });
-      this.status.set(res.ok ? 'success' : 'error');
+      if (!res.ok) {
+        this.status.set('error');
+        return;
+      }
+      const data = (await res.json()) as { ok?: boolean; mode?: string; whatsappUrl?: string };
+      if (data.mode === 'wa-link' && data.whatsappUrl) {
+        this.waUrl.set(data.whatsappUrl);
+        this.status.set('wa-link');
+      } else {
+        this.status.set('success');
+      }
     } catch {
       this.status.set('error');
     }
