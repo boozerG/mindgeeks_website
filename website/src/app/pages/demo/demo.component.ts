@@ -119,17 +119,26 @@ import { SeoService } from '../../services/seo.service';
               Unable to submit right now. Please try again or use a configured contact channel.
             </div>
           }
-          @if (status() === 'wa-link' && waUrl()) {
+          @if (status() === 'wa-link') {
             <div class="notice notice-ok" role="status">
-              <p><strong>Details validated!</strong> Click below to send your demo request directly to our WhatsApp (+91 9361015476):</p>
-              <a [href]="waUrl()" target="_blank" rel="noopener noreferrer" class="mg-btn mg-btn-primary" style="margin-top: 0.65rem;">
-                Send via WhatsApp (+91 9361015476)
-              </a>
+              <p><strong>Details validated!</strong> Send your demo request directly via WhatsApp or Email:</p>
+              <div style="display: flex; flex-wrap: wrap; gap: 0.65rem; margin-top: 0.65rem;">
+                @if (waUrl()) {
+                  <a [href]="waUrl()" target="_blank" rel="noopener noreferrer" class="mg-btn mg-btn-primary">
+                    Send via WhatsApp (+91 9361015476)
+                  </a>
+                }
+                @if (mailtoUrl()) {
+                  <a [href]="mailtoUrl()" class="mg-btn mg-btn-secondary">
+                    Send via Email (sagayarajgilbert&#64;gmail.com)
+                  </a>
+                }
+              </div>
             </div>
           }
           @if (status() === 'success') {
             <div class="notice notice-ok" role="status">
-              Thank you—your demo request has been sent to our team via WhatsApp.
+              Thank you—your demo request has been sent to our team.
             </div>
           }
         </form>
@@ -166,6 +175,7 @@ export class DemoComponent implements OnInit {
 
   readonly status = signal<'idle' | 'loading' | 'success' | 'wa-link' | 'error' | 'unconfigured'>('idle');
   readonly waUrl = signal<string | null>(null);
+  readonly mailtoUrl = signal<string | null>(null);
   readonly submitted = signal(false);
 
   readonly form = this.fb.nonNullable.group({
@@ -204,6 +214,7 @@ export class DemoComponent implements OnInit {
 
     this.status.set('loading');
     this.waUrl.set(null);
+    this.mailtoUrl.set(null);
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
@@ -214,12 +225,18 @@ export class DemoComponent implements OnInit {
         this.status.set('error');
         return;
       }
-      const data = (await res.json()) as { ok?: boolean; mode?: string; whatsappUrl?: string };
-      if (data.mode === 'wa-link' && data.whatsappUrl) {
-        this.waUrl.set(data.whatsappUrl);
-        this.status.set('wa-link');
-      } else {
+      const data = (await res.json()) as {
+        ok?: boolean;
+        mode?: string;
+        whatsappUrl?: string | null;
+        mailtoUrl?: string | null;
+      };
+      if (data.mode === 'sent') {
         this.status.set('success');
+      } else {
+        this.waUrl.set(data.whatsappUrl ?? null);
+        this.mailtoUrl.set(data.mailtoUrl ?? null);
+        this.status.set('wa-link');
       }
     } catch {
       this.status.set('error');
