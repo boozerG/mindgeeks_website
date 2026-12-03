@@ -2,11 +2,12 @@ import { Component } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { FooterComponent } from './components/footer/footer.component';
 import { HeaderComponent } from './components/header/header.component';
+import { WhatsappFloatComponent } from './components/whatsapp-float/whatsapp-float.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, HeaderComponent, FooterComponent],
+  imports: [RouterOutlet, HeaderComponent, FooterComponent, WhatsappFloatComponent],
   template: `
     <a href="#main-content" class="skip-link">Skip to main content</a>
     <mg-header></mg-header>
@@ -14,6 +15,7 @@ import { HeaderComponent } from './components/header/header.component';
       <router-outlet></router-outlet>
     </main>
     <mg-footer></mg-footer>
+    <mg-whatsapp-float></mg-whatsapp-float>
   `,
   styles: [`
     .skip-link {

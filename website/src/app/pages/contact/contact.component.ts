@@ -30,12 +30,19 @@ import { SeoService } from '../../services/seo.service';
           </div>
 
           <div class="mg-card c-card">
-            <h2>Support &amp; Partnerships</h2>
-            <p>Existing onboarding enquiries, integration partnerships, and general questions.</p>
+            <h2>WhatsApp &amp; Direct Support</h2>
+            <p>Message our team directly on WhatsApp for quick demo questions, onboarding, or partnerships.</p>
+            @if (biz.config().whatsappNumber) {
+              <a
+                [href]="'https://wa.me/' + biz.config().whatsappNumber"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="mg-btn mg-btn-secondary">
+                Chat on WhatsApp (+91 9361015476)
+              </a>
+            }
             @if (biz.config().supportEmail) {
               <a [href]="'mailto:' + biz.config().supportEmail" class="c-link">{{ biz.config().supportEmail }}</a>
-            } @else {
-              <span class="mg-badge">Direct email channels pending configuration</span>
             }
             @if (biz.config().phone) {
               <p class="meta">Phone: {{ biz.config().phone }}</p>

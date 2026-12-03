@@ -34,6 +34,14 @@ function cleanStr(val: unknown, max = 200): string {
   return typeof val === 'string' ? val.trim().slice(0, max) : '';
 }
 
+app.get('/api/whatsapp/status', (_req, res) => {
+  const target = (process.env['WHATSAPP_TARGET'] || '919361015476').replace(/\D/g, '');
+  const hasCloud = Boolean(process.env['WHATSAPP_CLOUD_TOKEN'] && process.env['WHATSAPP_PHONE_NUMBER_ID']);
+  const hasWebhook = Boolean(process.env['WHATSAPP_WEBHOOK_URL']);
+  const mode = hasCloud ? 'cloud-api' : hasWebhook ? 'webhook' : 'wa-link';
+  res.json({ ok: true, mode, target });
+});
+
 app.post('/api/demo', async (req, res) => {
   const ip = req.ip || req.socket.remoteAddress || 'unknown';
   if (isRateLimited(ip)) {
@@ -81,24 +89,39 @@ app.post('/api/demo', async (req, res) => {
 
   const cloudToken = process.env['WHATSAPP_CLOUD_TOKEN'];
   const phoneNumberId = process.env['WHATSAPP_PHONE_NUMBER_ID'];
+  const templateName = process.env['WHATSAPP_TEMPLATE_NAME'];
   const webhookUrl = process.env['WHATSAPP_WEBHOOK_URL'];
 
   try {
     if (cloudToken && phoneNumberId) {
+      const payload = templateName
+        ? {
+            messaging_product: 'whatsapp',
+            to: targetNumber,
+            type: 'template',
+            template: {
+              name: templateName,
+              language: { code: process.env['WHATSAPP_TEMPLATE_LANG'] || 'en_US' },
+            },
+          }
+        : {
+            messaging_product: 'whatsapp',
+            to: targetNumber,
+            type: 'text',
+            text: { body: messageText },
+          };
+
       const apiRes = await fetch(`https://graph.facebook.com/v21.0/${phoneNumberId}/messages`, {
         method: 'POST',
         headers: {
           Authorization: `Bearer ${cloudToken}`,
           'Content-Type': 'application/json',
         },
-        body: JSON.stringify({
-          messaging_product: 'whatsapp',
-          to: targetNumber,
-          type: 'text',
-          text: { body: messageText },
-        }),
+        body: JSON.stringify(payload),
       });
       if (!apiRes.ok) {
+        const errText = await apiRes.text().catch(() => '');
+        console.error('WhatsApp Cloud API error:', apiRes.status, errText);
         res.status(502).json({ ok: false, error: 'WhatsApp API delivery failed.' });
         return;
       }
