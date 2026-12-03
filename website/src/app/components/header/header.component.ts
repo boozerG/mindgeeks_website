@@ -15,7 +15,8 @@ type MenuKey = 'product' | 'solutions' | 'resources' | null;
     <header class="mg-header">
       <div class="mg-container header-inner">
         <a routerLink="/" class="brand" (click)="closeAll()" aria-label="Mindgeek home">
-          <img src="/assets/mindgeek-logo.png" alt="Mindgeek" class="brand-logo" width="120" height="36" />
+          <img src="/assets/mindgeek-logo.png" alt="" class="brand-logo" width="40" height="40" />
+          <span class="brand-name">Mindgeek</span>
         </a>
 
         <nav class="desktop-nav" aria-label="Primary navigation">
@@ -216,15 +217,22 @@ type MenuKey = 'product' | 'solutions' | 'resources' | null;
       height: 70px;
       gap: 1rem;
     }
-    .brand { display: inline-flex; align-items: center; flex-shrink: 0; }
+    .brand { display: inline-flex; align-items: center; gap: 0.55rem; flex-shrink: 0; }
     .brand-logo {
       height: 38px;
-      width: auto;
+      width: 38px;
       object-fit: contain;
-      border-radius: 6px;
+      border-radius: 8px;
       background: #FFFDF8;
-      padding: 2px 5px;
+      padding: 2px;
       transition: transform 220ms var(--ease-out);
+    }
+    .brand-name {
+      font-family: var(--font-display);
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
     }
     .brand:hover .brand-logo {
       transform: scale(1.03);

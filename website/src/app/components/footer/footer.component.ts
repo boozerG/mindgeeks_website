@@ -11,7 +11,10 @@ import { BusinessConfigService } from '../../services/business-config.service';
       <div class="mg-container">
         <div class="footer-top">
           <div class="footer-brand">
-            <img src="/assets/mindgeek-logo.png" alt="Mindgeek" class="footer-logo" width="120" height="36" />
+            <div style="display: flex; align-items: center; gap: 0.55rem;">
+              <img src="/assets/mindgeek-logo.png" alt="" class="footer-logo" width="38" height="38" />
+              <strong style="font-family: var(--font-display); font-size: 1.25rem; letter-spacing: -0.02em;">Mindgeek</strong>
+            </div>
             <p class="footer-tagline">{{ biz.config().tagline }}</p>
             <p class="footer-desc">
               The intelligent operating system for modern schools—unifying admissions, academics, finance, communication, and human-reviewed AI.
