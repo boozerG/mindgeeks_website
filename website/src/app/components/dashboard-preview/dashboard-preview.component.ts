@@ -75,8 +75,18 @@ type TabId =
             <div class="donut-card">
               <div class="mini-title">Fee Collection (Demo)</div>
               <div class="donut-row">
-                <div class="donut-ring" [style.--pct]="heroMetrics().feePct">
-                  <div class="donut-center tabular-nums">{{ heroMetrics().feePct }}%</div>
+                <div class="donut-svg-wrap">
+                  <svg viewBox="0 0 80 80" class="donut-svg" aria-hidden="true">
+                    <circle cx="40" cy="40" r="32" class="donut-track" />
+                    <circle
+                      cx="40"
+                      cy="40"
+                      r="32"
+                      class="donut-fill"
+                      [style.stroke-dasharray]="201.06"
+                      [style.stroke-dashoffset]="201.06 * (1 - heroMetrics().feePct / 100)" />
+                  </svg>
+                  <div class="donut-center-val tabular-nums">{{ heroMetrics().feePct }}%</div>
                 </div>
                 <div class="donut-legend">
                   <div><i class="dot dot-terra"></i> Collected: {{ heroMetrics().fees }}</div>
@@ -411,20 +421,32 @@ type TabId =
       align-items: center;
       gap: 1rem;
     }
-    .donut-ring {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: conic-gradient(var(--accent-primary) calc(var(--pct) * 1%), var(--border-subtle) 0);
-      display: grid;
-      place-items: center;
+    .donut-svg-wrap {
+      position: relative;
+      width: 76px;
+      height: 76px;
       flex-shrink: 0;
     }
-    .donut-center {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: var(--bg-canvas);
+    .donut-svg {
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+    .donut-track {
+      fill: none;
+      stroke: var(--border-subtle);
+      stroke-width: 8;
+    }
+    .donut-fill {
+      fill: none;
+      stroke: var(--accent-primary);
+      stroke-width: 8;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 450ms var(--ease-out);
+    }
+    .donut-center-val {
+      position: absolute;
+      inset: 0;
       display: grid;
       place-items: center;
       font-size: 0.78rem;

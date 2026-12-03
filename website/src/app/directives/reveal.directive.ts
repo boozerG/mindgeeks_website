@@ -1,11 +1,13 @@
 import { isPlatformBrowser } from '@angular/common';
-import { AfterViewInit, Directive, ElementRef, OnDestroy, PLATFORM_ID, inject } from '@angular/core';
+import { AfterViewInit, Directive, ElementRef, Input, OnDestroy, PLATFORM_ID, inject } from '@angular/core';
 
 @Directive({
   selector: '[mgReveal]',
   standalone: true,
 })
 export class RevealDirective implements AfterViewInit, OnDestroy {
+  @Input('mgReveal') delay: number | '' = 0;
+
   private readonly el = inject(ElementRef<HTMLElement>);
   private readonly platformId = inject(PLATFORM_ID);
   private observer?: IntersectionObserver;
@@ -13,6 +15,9 @@ export class RevealDirective implements AfterViewInit, OnDestroy {
   ngAfterViewInit(): void {
     const node = this.el.nativeElement;
     node.setAttribute('data-reveal', '');
+    if (typeof this.delay === 'number' && this.delay > 0) {
+      node.style.setProperty('--reveal-delay', `${this.delay}ms`);
+    }
 
     if (!isPlatformBrowser(this.platformId) || typeof IntersectionObserver === 'undefined') {
       node.classList.add('is-visible');

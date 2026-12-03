@@ -1,15 +1,16 @@
-import { Component, HostListener, inject, signal } from '@angular/core';
+import { Component, HostListener, ViewChild, inject, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { ChevronDown, LucideAngularModule, Menu, Moon, Sun, X } from 'lucide-angular';
+import { ChevronDown, LucideAngularModule, Menu, Moon, Palette, Search, Sun, X } from 'lucide-angular';
 import { BusinessConfigService } from '../../services/business-config.service';
-import { ThemeService } from '../../services/theme.service';
+import { ThemeMode, ThemeService } from '../../services/theme.service';
+import { CommandPaletteComponent } from '../command-palette/command-palette.component';
 
 type MenuKey = 'product' | 'solutions' | 'resources' | null;
 
 @Component({
   selector: 'mg-header',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive, LucideAngularModule],
+  imports: [RouterLink, RouterLinkActive, LucideAngularModule, CommandPaletteComponent],
   template: `
     <header class="mg-header">
       <div class="mg-container header-inner">
@@ -28,7 +29,7 @@ type MenuKey = 'product' | 'solutions' | 'resources' | null;
               <lucide-icon [img]="ChevronDown" [size]="15"></lucide-icon>
             </button>
             @if (openMenu() === 'product') {
-              <div class="mega-menu mg-card" role="region" aria-label="Product menu">
+              <div class="mega-menu mg-card mg-animate-in" role="region" aria-label="Product menu">
                 <div class="mega-grid">
                   <a routerLink="/platform" class="mega-link" (click)="closeAll()">
                     <strong>Platform Overview</strong>
@@ -65,7 +66,7 @@ type MenuKey = 'product' | 'solutions' | 'resources' | null;
               <lucide-icon [img]="ChevronDown" [size]="15"></lucide-icon>
             </button>
             @if (openMenu() === 'solutions') {
-              <div class="mega-menu mg-card mega-wide" role="region" aria-label="Solutions menu">
+              <div class="mega-menu mg-card mega-wide mg-animate-in" role="region" aria-label="Solutions menu">
                 <div class="mega-cols">
                   <div>
                     <div class="mega-col-title">By Role</div>
@@ -99,7 +100,7 @@ type MenuKey = 'product' | 'solutions' | 'resources' | null;
               <lucide-icon [img]="ChevronDown" [size]="15"></lucide-icon>
             </button>
             @if (openMenu() === 'resources') {
-              <div class="mega-menu mg-card" role="region" aria-label="Resources menu">
+              <div class="mega-menu mg-card mg-animate-in" role="region" aria-label="Resources menu">
                 <div class="mega-grid">
                   <a routerLink="/faq" class="mega-link" (click)="closeAll()">
                     <strong>FAQ</strong>
@@ -126,9 +127,32 @@ type MenuKey = 'product' | 'solutions' | 'resources' | null;
           <button
             type="button"
             class="icon-btn"
+            (click)="palette?.show()"
+            aria-label="Quick search (Ctrl+K)"
+            title="Quick search (Ctrl+K)">
+            <lucide-icon [img]="Search" [size]="17"></lucide-icon>
+          </button>
+
+          <div class="theme-switcher desktop-only" role="group" aria-label="Color theme">
+            @for (opt of themeOptions; track opt.id) {
+              <button
+                type="button"
+                class="theme-opt"
+                [class.is-active]="theme.mode() === opt.id"
+                [attr.aria-pressed]="theme.mode() === opt.id"
+                (click)="theme.setTheme(opt.id)">
+                <lucide-icon [img]="opt.icon" [size]="13"></lucide-icon>
+                <span>{{ opt.label }}</span>
+              </button>
+            }
+          </div>
+
+          <button
+            type="button"
+            class="icon-btn mobile-only"
             (click)="theme.toggle()"
-            [attr.aria-label]="theme.mode() === 'light' ? 'Switch to dark mode' : 'Switch to light mode'">
-            <lucide-icon [img]="theme.mode() === 'light' ? Moon : Sun" [size]="18"></lucide-icon>
+            [attr.aria-label]="'Switch theme (current: ' + theme.label() + ')'">
+            <lucide-icon [img]="Palette" [size]="17"></lucide-icon>
           </button>
 
           @if (biz.hasAppUrl()) {
@@ -151,7 +175,7 @@ type MenuKey = 'product' | 'solutions' | 'resources' | null;
       </div>
 
       @if (mobileOpen()) {
-        <div class="mobile-drawer" role="dialog" aria-label="Mobile navigation">
+        <div class="mobile-drawer mg-animate-in" role="dialog" aria-label="Mobile navigation">
           <div class="mg-container mobile-drawer-inner">
             <a routerLink="/platform" class="mobile-link" (click)="closeAll()">Platform Overview</a>
             <a routerLink="/features" class="mobile-link" (click)="closeAll()">All Modules &amp; Features</a>
@@ -174,6 +198,7 @@ type MenuKey = 'product' | 'solutions' | 'resources' | null;
         </div>
       }
     </header>
+    <mg-command-palette></mg-command-palette>
   `,
   styles: [`
     .mg-header {
@@ -182,130 +207,91 @@ type MenuKey = 'product' | 'solutions' | 'resources' | null;
       z-index: 50;
       background: var(--bg-surface);
       border-bottom: 1px solid var(--border-subtle);
+      transition: background-color 240ms var(--ease-out), border-color 240ms var(--ease-out);
     }
     .header-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
       height: 70px;
-      gap: 1.5rem;
+      gap: 1rem;
     }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      flex-shrink: 0;
-    }
+    .brand { display: inline-flex; align-items: center; flex-shrink: 0; }
     .brand-logo {
       height: 38px;
       width: auto;
       object-fit: contain;
       border-radius: 6px;
       background: #FFFDF8;
-      padding: 2px 4px;
+      padding: 2px 5px;
+      transition: transform 220ms var(--ease-out);
     }
-    .desktop-nav {
-      display: none;
-      align-items: center;
-      gap: 0.35rem;
+    .brand:hover .brand-logo {
+      transform: scale(1.03);
     }
-    .nav-item {
-      position: relative;
-    }
+    .desktop-nav { display: none; align-items: center; gap: 0.25rem; }
+    .nav-item { position: relative; }
     .nav-trigger, .nav-link {
       display: inline-flex;
       align-items: center;
       gap: 0.3rem;
-      padding: 0.5rem 0.8rem;
+      padding: 0.5rem 0.75rem;
       border-radius: var(--radius-sm);
-      font-size: 0.925rem;
+      font-size: 0.9rem;
       font-weight: 500;
       color: var(--text-primary);
       background: transparent;
       border: 0;
       cursor: pointer;
-      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+      transition: background-color 160ms var(--ease-out);
     }
-    .nav-trigger:hover, .nav-link:hover, .nav-link.is-active {
-      background: var(--bg-surface-alt);
-    }
-    .mega-menu {
-      position: absolute;
-      top: calc(100% + 6px);
-      left: 0;
-      min-width: 320px;
-      padding: 0.75rem;
-      box-shadow: var(--shadow-elevated);
-    }
-    .mega-wide {
-      min-width: 440px;
-      padding: 1.1rem;
-    }
-    .mega-grid {
-      display: grid;
-      gap: 0.25rem;
-    }
-    .mega-link {
-      display: flex;
-      flex-direction: column;
-      padding: 0.6rem 0.75rem;
-      border-radius: var(--radius-sm);
-      transition: background-color 150ms var(--ease-out);
-    }
-    .mega-link strong {
-      font-size: 0.9rem;
-      font-weight: 600;
-      color: var(--text-primary);
-    }
-    .mega-link span {
-      font-size: 0.8rem;
-      color: var(--text-secondary);
-    }
-    .mega-link:hover, .mega-link-sm:hover {
-      background: var(--bg-surface-alt);
-    }
-    .mega-cols {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1.25rem;
-    }
-    .mega-col-title {
-      font-size: 0.72rem;
-      font-weight: 600;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--text-muted);
-      padding: 0 0.6rem 0.4rem;
-    }
-    .mega-link-sm {
-      display: block;
-      padding: 0.42rem 0.6rem;
-      border-radius: 6px;
-      font-size: 0.875rem;
-      color: var(--text-primary);
-    }
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 0.65rem;
-    }
+    .nav-trigger:hover, .nav-link:hover, .nav-link.is-active { background: var(--bg-surface-alt); }
+    .mega-menu { position: absolute; top: calc(100% + 6px); left: 0; min-width: 320px; padding: 0.75rem; box-shadow: var(--shadow-elevated); }
+    .mega-wide { min-width: 440px; padding: 1.1rem; }
+    .mega-grid { display: grid; gap: 0.25rem; }
+    .mega-link { display: flex; flex-direction: column; padding: 0.6rem 0.75rem; border-radius: var(--radius-sm); transition: background-color 150ms var(--ease-out); }
+    .mega-link strong { font-size: 0.9rem; font-weight: 600; color: var(--text-primary); }
+    .mega-link span { font-size: 0.8rem; color: var(--text-secondary); }
+    .mega-link:hover, .mega-link-sm:hover { background: var(--bg-surface-alt); }
+    .mega-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+    .mega-col-title { font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); padding: 0 0.6rem 0.4rem; }
+    .mega-link-sm { display: block; padding: 0.42rem 0.6rem; border-radius: 6px; font-size: 0.875rem; color: var(--text-primary); }
+    .header-actions { display: flex; align-items: center; gap: 0.55rem; }
     .icon-btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 36px; height: 36px; border-radius: var(--radius-sm);
+      border: 1px solid var(--border-subtle); background: var(--bg-surface); color: var(--text-primary); cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--bg-surface-alt); }
+    .theme-switcher {
+      display: none;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      background: var(--bg-surface-alt);
+      border: 1px solid var(--border-subtle);
+      gap: 2px;
+    }
+    .theme-opt {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      width: 38px;
-      height: 38px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-subtle);
-      background: var(--bg-surface);
-      color: var(--text-primary);
+      gap: 0.3rem;
+      padding: 0.32rem 0.6rem;
+      border-radius: 999px;
+      border: 0;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.75rem;
+      font-weight: 500;
       cursor: pointer;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
     }
-    .icon-btn:hover {
-      background: var(--bg-surface-alt);
+    .theme-opt.is-active {
+      background: var(--bg-surface);
+      color: var(--accent-text);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
     }
-    .desktop-only {
-      display: none;
-    }
+    .desktop-only { display: none; }
     .mobile-drawer {
       background: var(--bg-surface);
       border-top: 1px solid var(--border-subtle);
@@ -313,49 +299,34 @@ type MenuKey = 'product' | 'solutions' | 'resources' | null;
       max-height: calc(100vh - 70px);
       overflow-y: auto;
     }
-    .mobile-drawer-inner {
-      display: grid;
-      gap: 0.25rem;
-      padding-block: 1.25rem 1.75rem;
-    }
-    .mobile-link {
-      padding: 0.7rem 0.75rem;
-      border-radius: var(--radius-sm);
-      font-weight: 500;
-      font-size: 0.95rem;
-    }
-    .mobile-link:hover {
-      background: var(--bg-surface-alt);
-    }
-    .mobile-ctas {
-      display: grid;
-      gap: 0.6rem;
-      margin-top: 0.75rem;
-      padding-top: 0.75rem;
-      border-top: 1px solid var(--border-subtle);
-    }
-    @media (min-width: 960px) {
-      .desktop-nav {
-        display: flex;
-      }
-      .desktop-only {
-        display: inline-flex;
-      }
-      .mobile-only {
-        display: none;
-      }
+    .mobile-drawer-inner { display: grid; gap: 0.25rem; padding-block: 1.25rem 1.75rem; }
+    .mobile-link { padding: 0.7rem 0.75rem; border-radius: var(--radius-sm); font-weight: 500; font-size: 0.95rem; }
+    .mobile-link:hover { background: var(--bg-surface-alt); }
+    .mobile-ctas { display: grid; gap: 0.6rem; margin-top: 0.75rem; padding-top: 0.75rem; border-top: 1px solid var(--border-subtle); }
+    @media (min-width: 1024px) {
+      .desktop-nav { display: flex; }
+      .desktop-only, .theme-switcher.desktop-only { display: inline-flex; }
+      .mobile-only { display: none; }
     }
   `]
 })
 export class HeaderComponent {
+  @ViewChild(CommandPaletteComponent) palette?: CommandPaletteComponent;
+
   readonly biz = inject(BusinessConfigService);
   readonly theme = inject(ThemeService);
 
   readonly ChevronDown = ChevronDown;
   readonly Menu = Menu;
   readonly X = X;
-  readonly Sun = Sun;
-  readonly Moon = Moon;
+  readonly Search = Search;
+  readonly Palette = Palette;
+
+  readonly themeOptions: Array<{ id: ThemeMode; label: string; icon: any }> = [
+    { id: 'light', label: 'Warm', icon: Sun },
+    { id: 'logo', label: 'Logo', icon: Palette },
+    { id: 'dark', label: 'Dark', icon: Moon },
+  ];
 
   readonly openMenu = signal<MenuKey>(null);
   readonly mobileOpen = signal(false);

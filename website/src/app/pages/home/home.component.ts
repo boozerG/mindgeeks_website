@@ -43,7 +43,7 @@ import { SeoService } from '../../services/seo.service';
       <div class="mg-container hero-grid">
         <div class="hero-copy">
           <span class="mg-eyebrow">
-            <span class="pink-dot" aria-hidden="true"></span>
+            <span class="pink-dot mg-pulse-dot" aria-hidden="true"></span>
             The intelligent operating system for modern schools
           </span>
           <h1>Great schools deserve smarter software.</h1>
@@ -76,22 +76,22 @@ import { SeoService } from '../../services/seo.service';
           <h2>Designed for calm, connected school operations.</h2>
         </div>
         <div class="pillars-grid">
-          <div class="pillar-item">
+          <div class="pillar-item" [mgReveal]="0">
             <lucide-icon [img]="Workflow" [size]="20"></lucide-icon>
             <h3>Simplify administration</h3>
             <p>Connect enquiries, student records, attendance, and fee ledgers so data is entered once and reused everywhere.</p>
           </div>
-          <div class="pillar-item">
+          <div class="pillar-item" [mgReveal]="90">
             <lucide-icon [img]="Sparkles" [size]="20"></lucide-icon>
             <h3>Empower educators</h3>
             <p>Give teachers fast attendance, rubric grading, lesson planning, and human-reviewed AI drafting tools.</p>
           </div>
-          <div class="pillar-item">
+          <div class="pillar-item" [mgReveal]="180">
             <lucide-icon [img]="Users" [size]="20"></lucide-icon>
             <h3>Connect families</h3>
             <p>Keep parents informed with multi-child portals, verified circulars, fee receipts, and structured messaging.</p>
           </div>
-          <div class="pillar-item">
+          <div class="pillar-item" [mgReveal]="270">
             <lucide-icon [img]="Layers" [size]="20"></lucide-icon>
             <h3>Improve decisions</h3>
             <p>Surface live attendance trends, fee collection, and campus comparisons with clear drill-downs and audit trails.</p>

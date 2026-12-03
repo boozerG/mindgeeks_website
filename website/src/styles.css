@@ -1,17 +1,17 @@
 :root {
-  /* Mindgeek Authoritative Design Tokens */
+  /* Mindgeek Authoritative Design Tokens (Warm Editorial Default) */
   --bg-canvas: #F5F2EB;
   --bg-surface: #FFFDF8;
   --bg-surface-alt: #EDE8DF;
   --text-primary: #292724;
-  --text-secondary: #5F5A52; /* Accessible contrast on #F5F2EB and #FFFDF8 (>= 4.5:1) */
+  --text-secondary: #5F5A52;
   --text-muted: #827C72;
   --border-subtle: #E5DFD5;
   --border-strong: #D4CCC0;
 
   --accent-primary: #C96F50;
   --accent-hover: #B85E42;
-  --accent-text: #9E4A2E; /* Darkened terracotta for small text links */
+  --accent-text: #9E4A2E;
   --accent-soft: rgba(201, 111, 80, 0.12);
 
   --brand-pink: #FF6384;
@@ -34,6 +34,30 @@
   --shadow-subtle: 0 1px 2px rgba(41, 39, 36, 0.04), 0 6px 20px rgba(41, 39, 36, 0.04);
   --shadow-elevated: 0 4px 12px rgba(41, 39, 36, 0.06), 0 18px 40px rgba(41, 39, 36, 0.07);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Mindgeek Signature Theme — inspired directly by the Brain & Glasses Logo (#071E2B Navy + #FF6384 Pink) */
+:root[data-theme='logo'] {
+  --bg-canvas: #071E2B;
+  --bg-surface: #0D2A3B;
+  --bg-surface-alt: #13364B;
+  --text-primary: #FFFDF8;
+  --text-secondary: #C5D5DF;
+  --text-muted: #8FA7B5;
+  --border-subtle: #1D4359;
+  --border-strong: #2C5A75;
+
+  --accent-primary: #FF6384;
+  --accent-hover: #E84E70;
+  --accent-text: #FF8AA3;
+  --accent-soft: rgba(255, 99, 132, 0.16);
+
+  --status-success: #79B084;
+  --status-success-bg: rgba(121, 176, 132, 0.18);
+  --status-warning: #E0B463;
+  --status-warning-bg: rgba(224, 180, 99, 0.18);
+  --shadow-subtle: 0 2px 6px rgba(2, 10, 16, 0.35), 0 10px 26px rgba(2, 10, 16, 0.35);
+  --shadow-elevated: 0 10px 28px rgba(2, 10, 16, 0.48), 0 0 0 1px rgba(255, 99, 132, 0.14);
 }
 
 :root[data-theme='dark'] {
@@ -68,7 +92,7 @@ body {
   color: var(--text-primary);
   background-color: var(--bg-canvas);
   overflow-x: hidden;
-  transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out);
+  transition: background-color 260ms var(--ease-out), color 260ms var(--ease-out);
 }
 
 h1, h2, h3, .font-display {
@@ -79,18 +103,9 @@ h1, h2, h3, .font-display {
   margin: 0;
 }
 
-p {
-  margin: 0;
-}
-
-a {
-  color: inherit;
-  text-decoration: none;
-}
-
-button, input, select, textarea {
-  font-family: inherit;
-}
+p { margin: 0; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font-family: inherit; }
 
 :focus-visible {
   outline: 2px solid var(--accent-primary);
@@ -101,7 +116,6 @@ button, input, select, textarea {
   font-variant-numeric: tabular-nums;
 }
 
-/* Layout Containers */
 .mg-container {
   width: 100%;
   max-width: 1220px;
@@ -117,12 +131,13 @@ button, input, select, textarea {
   padding-block: clamp(2.5rem, 5vw, 4rem);
 }
 
-/* Surfaces & Cards */
 .mg-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
   box-shadow: var(--shadow-subtle);
+  transition: background-color 240ms var(--ease-out), border-color 200ms var(--ease-out),
+    transform 220ms var(--ease-out), box-shadow 220ms var(--ease-out);
 }
 
 .mg-card-alt {
@@ -131,7 +146,6 @@ button, input, select, textarea {
   border-radius: var(--radius-lg);
 }
 
-/* Buttons */
 .mg-btn {
   display: inline-flex;
   align-items: center;
@@ -145,7 +159,7 @@ button, input, select, textarea {
   border: 1px solid transparent;
   cursor: pointer;
   transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out),
-    color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    color 180ms var(--ease-out), transform 180ms var(--ease-out), box-shadow 180ms var(--ease-out);
   white-space: nowrap;
 }
 
@@ -157,6 +171,7 @@ button, input, select, textarea {
 .mg-btn-primary:hover {
   background: var(--accent-hover);
   transform: translateY(-1px);
+  box-shadow: 0 6px 18px var(--accent-soft);
 }
 
 .mg-btn-secondary {
@@ -179,7 +194,6 @@ button, input, select, textarea {
   background: var(--bg-surface-alt);
 }
 
-/* Editorial Eyebrow & Badges */
 .mg-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -216,11 +230,40 @@ button, input, select, textarea {
   border-color: transparent;
 }
 
-/* Scroll Reveal Motion */
+/* Keyframes & Scroll Reveal Motion */
+@keyframes mgFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes mgPulseRing {
+  0% { box-shadow: 0 0 0 0 rgba(255, 99, 132, 0.45); }
+  70% { box-shadow: 0 0 0 8px rgba(255, 99, 132, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 99, 132, 0); }
+}
+
+@keyframes mgFadeSlide {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.mg-float {
+  animation: mgFloat 4.5s ease-in-out infinite;
+}
+
+.mg-pulse-dot {
+  animation: mgPulseRing 2.6s ease-out infinite;
+}
+
+.mg-animate-in {
+  animation: mgFadeSlide 280ms var(--ease-out) both;
+}
+
 [data-reveal] {
   opacity: 0;
-  transform: translateY(14px);
-  transition: opacity 320ms var(--ease-out), transform 320ms var(--ease-out);
+  transform: translateY(16px);
+  transition: opacity 420ms var(--ease-out), transform 420ms var(--ease-out);
+  transition-delay: var(--reveal-delay, 0ms);
 }
 
 [data-reveal].is-visible {
@@ -229,14 +272,9 @@ button, input, select, textarea {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  [data-reveal] {
-    opacity: 1;
-    transform: none;
-    transition: none;
-  }
+  html { scroll-behavior: auto; }
+  [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .mg-float, .mg-pulse-dot, .mg-animate-in { animation: none !important; }
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
     transition-duration: 0.01ms !important;

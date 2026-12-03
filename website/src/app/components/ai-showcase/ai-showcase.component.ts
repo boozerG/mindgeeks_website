@@ -104,11 +104,11 @@ const AI_EXAMPLES: AiPromptExample[] = [
           </div>
           <div class="console-prompt">
             <span class="prompt-tag">Prompt</span>
-            <p>{{ activeExample().prompt }}</p>
+            <p class="mg-animate-in">{{ activeExample().prompt }}</p>
           </div>
           <div class="console-output">
             <span class="output-tag">Editable Draft Output</span>
-            <pre>{{ activeExample().response }}</pre>
+            <pre class="mg-animate-in">{{ activeExample().response }}</pre>
           </div>
           <div class="console-foot">
             <span>Human review required · Simulated example</span>

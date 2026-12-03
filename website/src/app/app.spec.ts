@@ -4,6 +4,7 @@ import { App } from './app';
 import { DemoComponent } from './pages/demo/demo.component';
 import { HomeComponent } from './pages/home/home.component';
 import { BusinessConfigService } from './services/business-config.service';
+import { ThemeService } from './services/theme.service';
 
 describe('Mindgeek Website', () => {
   beforeEach(async () => {
@@ -33,6 +34,17 @@ describe('Mindgeek Website', () => {
     expect(biz.hasAppUrl()).toBeFalse();
     expect(biz.hasPricing()).toBeFalse();
     expect(biz.availabilityFor('admissions')).toBe('unverified');
+  });
+
+  it('should cycle through light, logo, and dark themes in ThemeService', () => {
+    const theme = TestBed.inject(ThemeService);
+    theme.setTheme('light');
+    expect(theme.label()).toBe('Warm');
+    theme.toggle();
+    expect(theme.mode()).toBe('logo');
+    expect(theme.label()).toBe('Logo Theme');
+    theme.toggle();
+    expect(theme.mode()).toBe('dark');
   });
 
   it('should validate DemoComponent form before submission', async () => {
