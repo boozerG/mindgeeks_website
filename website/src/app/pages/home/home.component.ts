@@ -71,9 +71,12 @@ import { SeoService } from '../../services/seo.service';
     <!-- 2. Value Pillars -->
     <section class="mg-section-sm pillars-band" mgReveal>
       <div class="mg-container">
-        <div class="section-head-inline">
-          <span class="mg-eyebrow">One platform. Every part of your school.</span>
-          <h2>Designed for calm, connected school operations.</h2>
+        <div class="section-head-split">
+          <div class="section-head-inline">
+            <span class="mg-eyebrow">One platform. Every part of your school.</span>
+            <h2>Designed for calm, connected school operations.</h2>
+          </div>
+          <img src="/assets/gifs/brainy-welcome.gif" alt="Mindgeek mascot waving" class="cartoon-gif cartoon-gif-md" width="110" height="110" />
         </div>
         <div class="pillars-grid">
           <div class="pillar-item" [mgReveal]="0">
@@ -116,9 +119,12 @@ import { SeoService } from '../../services/seo.service';
     <section class="mg-section bento-band" mgReveal>
       <div class="mg-container">
         <div class="section-head-split">
-          <div>
-            <span class="mg-eyebrow">Feature Ecosystem</span>
-            <h2>Built to replace a dozen disconnected tools.</h2>
+          <div class="split-with-gif">
+            <img src="/assets/gifs/books-learn.gif" alt="Animated stack of books and graduation cap" class="cartoon-gif" width="96" height="96" loading="lazy" />
+            <div>
+              <span class="mg-eyebrow">Feature Ecosystem</span>
+              <h2>Built to replace a dozen disconnected tools.</h2>
+            </div>
           </div>
           <a routerLink="/features" class="mg-btn mg-btn-secondary">
             Browse all 32+ modules
@@ -162,11 +168,14 @@ import { SeoService } from '../../services/seo.service';
             <span class="tile-link">Explore Studio →</span>
           </a>
 
-          <a routerLink="/features/hostel" class="bento-tile mg-card bento-span-2">
-            <span class="mg-badge">Campus · Residential</span>
-            <h3>Hostel, Transport, Library &amp; Safeguarding</h3>
-            <p>Room occupancy, gate passes, authorized pickup codes, allergy-linked cafeteria menus, and strictly isolated medical &amp; safeguarding records.</p>
-            <span class="tile-link">Explore Campus Operations →</span>
+          <a routerLink="/features/hostel" class="bento-tile mg-card bento-span-2 bento-with-gif">
+            <div>
+              <span class="mg-badge">Campus · Residential</span>
+              <h3>Hostel, Transport, Library &amp; Safeguarding</h3>
+              <p>Room occupancy, gate passes, authorized pickup codes, allergy-linked cafeteria menus, and strictly isolated medical &amp; safeguarding records.</p>
+              <span class="tile-link">Explore Campus Operations →</span>
+            </div>
+            <img src="/assets/gifs/school-bus.gif" alt="Animated school bus" class="cartoon-gif bus-gif" width="140" height="105" loading="lazy" />
           </a>
         </div>
       </div>
@@ -346,6 +355,7 @@ import { SeoService } from '../../services/seo.service';
     <!-- 12. Final CTA -->
     <section class="mg-section final-cta" mgReveal>
       <div class="mg-container final-cta-inner">
+        <img src="/assets/gifs/rocket-launch.gif" alt="Animated Mindgeek launch rocket" class="cartoon-gif cta-gif" width="112" height="112" loading="lazy" />
         <span class="mg-eyebrow">Smarter schools. Brighter minds.</span>
         <h2>The future of school management starts here.</h2>
         <p>Schedule a tailored walkthrough of Mindgeek for your school or multi-campus group.</p>
@@ -625,6 +635,38 @@ import { SeoService } from '../../services/seo.service';
     .final-cta-inner {
       text-align: center;
       max-width: 680px;
+    }
+    .cartoon-gif {
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .split-with-gif {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .bento-with-gif {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+    }
+    .bento-with-gif > div {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .bus-gif {
+      display: none;
+    }
+    .cta-gif {
+      display: block;
+      margin: 0 auto 0.75rem;
+    }
+    @media (min-width: 640px) {
+      .bus-gif {
+        display: block;
+      }
     }
     .final-cta-inner h2 {
       font-size: clamp(2rem, 4vw, 2.85rem);

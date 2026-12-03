@@ -68,11 +68,16 @@ const AI_EXAMPLES: AiPromptExample[] = [
     <div class="ai-band">
       <div class="mg-container ai-grid">
         <div class="ai-copy">
-          <span class="ai-eyebrow">
-            <lucide-icon [img]="Sparkles" [size]="15"></lucide-icon>
-            Mindgeek AI
-          </span>
-          <h2>Intelligence that understands education.</h2>
+          <div class="ai-head-row">
+            <div>
+              <span class="ai-eyebrow">
+                <lucide-icon [img]="Sparkles" [size]="15"></lucide-icon>
+                Mindgeek AI
+              </span>
+              <h2>Intelligence that understands education.</h2>
+            </div>
+            <img src="/assets/gifs/ai-spark.gif" alt="Animated Mindgeek AI lightbulb" width="96" height="96" class="ai-gif" loading="lazy" />
+          </div>
           <p class="ai-lead">
             Built directly into school workflows—never a disconnected chatbot. Mindgeek AI respects tenant and role permissions and requires human review before any consequential action.
           </p>
@@ -143,6 +148,15 @@ const AI_EXAMPLES: AiPromptExample[] = [
       font-size: clamp(2rem, 4vw, 2.75rem);
       color: #FFFDF8;
       margin-bottom: 1rem;
+    }
+    .ai-head-row {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .ai-gif {
+      flex-shrink: 0;
+      object-fit: contain;
     }
     .ai-lead {
       color: #C9D2D8;

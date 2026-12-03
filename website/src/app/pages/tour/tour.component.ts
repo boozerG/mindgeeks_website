@@ -88,10 +88,13 @@ const TOUR_STEPS: TourStep[] = [
     <section class="mg-section">
       <div class="mg-container">
         <div class="tour-head">
-          <div>
-            <span class="mg-eyebrow">Interactive Product Tour · Fictional Data Only</span>
-            <h1>Walk through a day in Mindgeek.</h1>
-            <p>Step through 8 core workflows using fictional Greenwood International School records.</p>
+          <div style="display: flex; align-items: center; gap: 1rem;">
+            <img src="/assets/gifs/rocket-launch.gif" alt="Animated rocket" width="76" height="76" style="object-fit: contain; flex-shrink: 0;" />
+            <div>
+              <span class="mg-eyebrow">Interactive Product Tour · Fictional Data Only</span>
+              <h1>Walk through a day in Mindgeek.</h1>
+              <p>Step through 8 core workflows using fictional Greenwood International School records.</p>
+            </div>
           </div>
           <span class="mg-badge">{{ completed().size }} / {{ steps.length }} steps tried</span>
         </div>

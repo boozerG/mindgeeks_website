@@ -124,7 +124,7 @@ button, input, select, textarea { font-family: inherit; }
 }
 
 .mg-section {
-  padding-block: clamp(4rem, 7vw, 6.5rem);
+  padding-block: clamp(2rem, 3vw, 4.5rem);
 }
 
 .mg-section-sm {
