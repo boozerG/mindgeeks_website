@@ -29,6 +29,9 @@ import { SeoService } from '../../services/seo.service';
             <lucide-icon [img]="ArrowRight" [size]="16"></lucide-icon>
           </a>
           <a routerLink="/tour" class="mg-btn mg-btn-secondary">Launch interactive tour</a>
+          <a href="/assets/Mindgeek-ERP-Proposal.pdf" target="_blank" rel="noopener noreferrer" download="Mindgeek-ERP-Proposal.pdf" class="mg-btn mg-btn-ghost">
+            Download Proposal PDF
+          </a>
         </div>
 
         <div class="block-space">

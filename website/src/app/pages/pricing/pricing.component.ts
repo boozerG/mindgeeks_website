@@ -25,6 +25,11 @@ import { SeoService } from '../../services/seo.service';
             Pricing proposals are tailored to your student strength, campus count, and selected modules. Contact our team for an approved proposal.
           }
         </p>
+        <div style="margin-top: 1.25rem;">
+          <a href="/assets/Mindgeek-ERP-Proposal.pdf" target="_blank" rel="noopener noreferrer" download="Mindgeek-ERP-Proposal.pdf" class="mg-btn mg-btn-secondary">
+            Download ERP Proposal (PDF)
+          </a>
+        </div>
 
         <div class="plans-grid">
           <div class="mg-card plan-card">
